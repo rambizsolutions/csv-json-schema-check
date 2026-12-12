@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSV Schema Validator</title>
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<header>
+  <h1>CSV Schema Validator</h1>
+  <p class="sub">Paste or drop a CSV and a JSON Schema (or simple field spec). Validate every row against required fields, types, ranges and regex patterns. Fix common issues in one click and export a cleaned CSV plus a JSON error report.</p>
+</header>
+
+<main>
+  <section class="panel">
+    <h2>1. Input</h2>
+    <div class="grid2">
+      <div>
+        <label for="csvInput">CSV</label>
+        <textarea id="csvInput" spellcheck="false" placeholder="name,age,email&#10;Ada,36,ada@example.com&#10;Bob, not-a-number ,bob@example.com"></textarea>
+        <div class="drop" id="csvDrop">Drop a .csv file here</div>
+      </div>
+      <div>
+        <label for="schemaInput">Schema (JSON Schema subset or simple field spec)</label>
+        <textarea id="schemaInput" spellcheck="false" placeholder='{"fields":[{"name":"name","type":"string","required":true},{"name":"age","type":"integer","min":0,"max":150},{"name":"email","type":"string","pattern":"^[^@]+@[^@]+$"}]}'></textarea>
+        <div class="drop" id="schemaDrop">Drop a .json file here</div>
+      </div>
+    </div>
+    <div class="row">
+      <button id="loadSample" type="button">Load sample</button>
+      <button id="validateBtn" type="button" class="primary">Validate</button>
+      <button id="fixBtn" type="button">Apply one-click fixes</button>
+      <button id="exportCsv" type="button">Export cleaned CSV</button>
+      <button id="exportReport" type="button">Export JSON error report</button>
+    </div>
+    <p id="status" class="status" role="status"></p>
+  </section>
+
+  <section class="panel">
+    <h2>2. Results</h2>
+    <div id="summary" class="summary"></div>
+    <div class="tablewrap">
+      <table id="resultsTable">
+        <thead>
+          <tr><th>Row</th><th>Column</th><th>Value</th><th>Reason</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>3. Cleaned preview</h2>
+    <div class="tablewrap">
+      <table id="previewTable">
+        <thead></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Offline tool. No network calls. Runs entirely in your browser.</p>
+</footer>
+
+<script src="assets/logic.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
